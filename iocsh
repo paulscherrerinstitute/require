@@ -11,6 +11,7 @@ help () {
 	 -win, --win     Run Windows softIOC via wine.
 	 -32             Force 32 bit version (on 64 bit systems).
 	 --pvxs          Use PVXS (in EPICS 7.0.10+).
+	 --nopvxs        Don not use PVXS but PVA .
 	 --nopva         Do not use PVA (in EPICS 7).
 	 --nolock        Do not lock memory into RAM (in EPICS 3.15.3+).
 	 -x[.z[.y]]      Select EPICS base version x.z.y (e.g. 3.14.8, 3.15, 7).
@@ -138,6 +139,9 @@ do
             ;;
         ( -pvx | --pvx | -pvxs | --pvxs )
             PVXS=1
+            ;;
+        ( -nopvx | --nopvx | -nopvxs | --nopvxs )
+            PVXS=0
             ;;
         ( -nolock | --nolock )
             NOLOCK=1
@@ -461,9 +465,9 @@ done
 if [ "$BASECODE" -ge 3141200 ]
 then
     case $(tr A-Z a-z <<< "$NOPVA") in (0|n|no|f|false|off) unset NOPVA; esac
-    case $(tr A-Z a-z <<< "$PVXS") in (0|n|no|f|false|off) unset PVXS; esac
+    case $(tr A-Z a-z <<< "$PVXS") in (0|n|no|f|false|off) unset PVXS;; (*) PVXS=1; esac
 
-    if [ -n "$PVXS" -a -x "$EPICS_BASE/bin/$EPICS_HOST_ARCH/softIocPVX$EXEPOSTFIX" ]
+    if [ -n "$PVXS" -a -z "$NOPVA" -a -x "$EPICS_BASE/bin/$EPICS_HOST_ARCH/softIocPVX$EXEPOSTFIX" ]
     then
         EXE=$EPICS_BASE/bin/$EPICS_HOST_ARCH/softIocPVX$EXEPOSTFIX
         ARGS="-D $EPICS_BASE/dbd/softIocPVX.dbd"
