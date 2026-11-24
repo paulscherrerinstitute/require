@@ -332,8 +332,8 @@ endef
 
 # You can add more UI rules following this pattern:
 #$(eval $(call INSTALL_UI_RULE,VARIABLE,installdir,sourcedefaultlocation))
-CONFIGBASE = ${EPICS_MODULES}
-$(eval $(call INSTALL_UI_RULE,QT,${CONFIGBASE}/qt,qt/*))
+UI_BASE ?= ${EPICS_MODULES}
+$(eval $(call INSTALL_UI_RULE,QT,${UI_BASE}/qt,qt/*))
 
 else # EPICSVERSION
 # EPICSVERSION defined 
