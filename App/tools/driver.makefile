@@ -71,7 +71,7 @@ BUILDCLASSES = vxWorks Linux WIN32
 EPICS_MODULES ?= /ioc/modules
 MODULE_LOCATION = ${EPICS_MODULES}/$(or ${PRJ},$(error PRJ not defined))/$(or ${LIBVERSION},$(error LIBVERSION not defined))
 EPICS_LOCATION = /usr/local/epics
-GIT_DOMAIN = psi.ch github.com
+GIT_DOMAIN = psi.ch github.com:paulscherrerinstitute
 
 DOCUEXT = txt html htm doc pdf ps tex dvi gif jpg png
 DOCUEXT += TXT HTML HTM DOC PDF PS TEX DVI GIF JPG PNG
@@ -187,8 +187,7 @@ export MAKE_FIRST
 export SUBMODULES
 export USE_LIBVERSION
 
-export ORIGIN=$(firstword $(foreach D,${GIT_DOMAIN},$(shell git remote -v 2>/dev/null | awk '/$(subst .,\.,$D).*\(fetch\)/{print $$2;exit}')$(patsubst %,[%],$(shell git describe --tags --dirty --always --long 2>/dev/null))) $(abspath .))
-
+export ORIGIN=$(firstword $(foreach D,${GIT_DOMAIN},$(shell git remote -v 2>/dev/null | awk '/$(subst :,[:/],$(subst /,\/,$(subst .,\.,$D)))[:/].*\(fetch\)/{print $$2;exit}')) $(abspath .))$(patsubst %,[%],$(shell git describe --tags --dirty --always --long 2>/dev/null))
 # Some shell commands:
 RMDIR = rm -rf
 LN = ln -s
